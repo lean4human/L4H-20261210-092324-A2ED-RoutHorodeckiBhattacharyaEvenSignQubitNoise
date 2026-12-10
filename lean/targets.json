@@ -24,6 +24,30 @@
           "value": "这一阈值精确刻画了何时可以仅凭该四结果测量族的统计分布，排除双方都使用投影可模拟测量的所有双量子比特实现。"
         }
       },
+      "review": {
+        "boundary_cases": "The physical interval includes zero and unit visibility. When S equals twice a coordinate both guards hold and their denominators yield the same cutoff. The inequality includes the cutoff and therefore the corresponding noise equality.",
+        "correspondence": {
+          "conclusion": "Both guards give a biconditional with visibility at most the appropriate threshold. The first guard bounds every coordinate and the second gives the same claim for each qualifying index, including at equality.",
+          "correspondence": "The frozen sign order matches Eq. (A30). Taking the scalar product of rows yields the quadratic coordinate terms in RHBLaw. The tensor product of two independently simulated local POVMs realizes the entire table exactly when the frozen visibility bound holds.",
+          "definitions": "The lengths are square roots of the three source parameters. The joint law specializes Eqs. (11)–(12), and alternative realizability uses the PVM mixtures and Born rule in Definition II.1 and Eq. (5).",
+          "hypotheses": "The three source parameters q_i are strictly positive and sum to one, so their square roots a_i are positive and have square sum one. The visibility is in the closed unit interval, and the simulator has one shared two-qubit state with private local random choices.",
+          "reviewer": "site-review-BepfrH8enVgvNQHhDj7XcPPGnM5_jTlosFuAWMYLDiU",
+          "scope": "The target specializes the general asymmetric question to the positive four-outcome family in Eq. (A30). Theorem IV.3 supplies its guaranteed tolerance and Theorem IV.2 settles the symmetric tetrahedral point. The full two-regime formula is credited to TrureTuring.",
+          "source_statement": "The question comes from §V, page 9 of arXiv:2611.33559v1. The registered specialization uses the explicit four-outcome family in §IV.C, page 8, and Appendix A.3, page 13, Eq. (A30)."
+        },
+        "dependencies": "The frozen target imports Mathlib for complex matrices, positivity and trace, the Kronecker product and finite sums. The paper supplies the physical interpretation, and the citation for the subsequent proof is attached at its recorded TrureTuring revision.",
+        "domains": "Fin 3 indexes the real Bloch lengths and Fin 4 indexes each party’s signs and outputs. Local effects act on complex dimension two and the shared positive trace-one matrix acts on the tensor product of the two qubit spaces.",
+        "evidence": {
+          "audit_sha256": "a8452bfc767232d068979dba55c5d8d855fab39bb6fafb336c8c4d11414d9607",
+          "owner_pull_request": 1,
+          "proposal_sha256": "8179ca6d612c3177f669d227a7d49a21364d4e0b2f3320fc813c43ad860c9573"
+        },
+        "nonvacuity": "The normalized triples (1,2,2)/3 and (2,1,2)/3 satisfy the strict triangle guard. The triple (4,1,2)/sqrt(21) satisfies the strict dominant guard. The triple (3,1,2)/sqrt(14) lies on the common boundary.",
+        "preparer": "site-publication-3367ebe6426a6289f3c524403b70830833096bb0",
+        "reviewer": "site-review-BepfrH8enVgvNQHhDj7XcPPGnM5_jTlosFuAWMYLDiU",
+        "source_sha256": "a66022e71631dc3057321adf6eb7efec6d97595392742e19e2ad170b2babaada",
+        "target_digest": "51fd6feac85af0e5ad8477344cb08fca8f423cde552af766aa7700791820358c"
+      },
       "source": {
         "authors": [
           "Sumit Rout",
@@ -36,7 +60,7 @@
         "revision": "3367ebe6426a6289f3c524403b70830833096bb0",
         "sha256": "a66022e71631dc3057321adf6eb7efec6d97595392742e19e2ad170b2babaada"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "51fd6feac85af0e5ad8477344cb08fca8f423cde552af766aa7700791820358c"
     }
   }
