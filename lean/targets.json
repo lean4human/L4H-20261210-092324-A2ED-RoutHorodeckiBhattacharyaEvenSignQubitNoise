@@ -9,5 +9,35 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-092324-A2ED-RoutHorodeckiBhattacharyaEvenSignQubitNoise",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $a_1,a_2,a_3>0$ with $\\sum_{i=1}^3 a_i^2=1$, and let $\\mathcal S=\\{(+,+,+),(+,-,-),(-,+,-),(-,-,+)\\}$, with entries interpreted as $\\pm 1$. Write $S=a_1+a_2+a_3$. At both sites use the same qubit POVM with effects\n$$M_s=\\frac14\\left(I_2+\\sum_{i=1}^3 a_i s_i\\sigma_i\\right),\\qquad s\\in\\mathcal S,$$\nwhere $\\sigma_i$ are the Pauli matrices. On the two-qubit singlet mixed with white noise of fraction $\\eta=1-v$, where $0\\le v\\le1$, this gives the joint law\n$$P_v(s,t)=\\frac{1-v\\sum_{i=1}^3 a_i^2s_it_i}{16},\\qquad s,t\\in\\mathcal S.$$\n\nProve that $P_v$ can be reproduced using a shared two-qubit state and two independently projective-simulable local measurements if and only if $v\\le v_*$, where\n$$\nv_*=\\begin{cases}\n\\displaystyle\\frac{2}{S^2},& 2a_i\\le S\\text{ for every }i,\\\\[6pt]\n\\displaystyle\\frac{1}{a_k^2+(S-a_k)^2},& S\\le 2a_k\\text{ for some }k.\n\\end{cases}\n$$\nThe formulas agree when $S=2a_k$. The claimed critical white-noise fraction is $1-v_*$, with simulation possible at equality.",
+          "title": "Exact white-noise threshold for the four-outcome even-sign qubit POVM family",
+          "value": "The threshold specifies exactly when the statistics of this four-outcome family rule out all pairs of projective-simulable qubit measurements, even if the simulator can choose any shared two-qubit state."
+        },
+        "zh": {
+          "statement": "设 $a_1,a_2,a_3>0$，且 $\\sum_{i=1}^3 a_i^2=1$。令 $\\mathcal S=\\{(+,+,+),(+,-,-),(-,+,-),(-,-,+)\\}$，每个分量取值为 $\\pm 1$，并记 $S=a_1+a_2+a_3$。双方使用同一个量子比特 POVM，其效应为\n$$M_s=\\frac14\\left(I_2+\\sum_{i=1}^3 a_i s_i\\sigma_i\\right),\\qquad s\\in\\mathcal S,$$\n其中 $\\sigma_i$ 是泡利矩阵。对混入比例为 $\\eta=1-v$ 的白噪声的双量子比特单态（$0\\le v\\le1$）进行测量，联合分布为\n$$P_v(s,t)=\\frac{1-v\\sum_{i=1}^3 a_i^2s_it_i}{16},\\qquad s,t\\in\\mathcal S.$$\n\n证明 $P_v$ 可由一个共享双量子比特态和两个独立实施的局域投影可模拟测量复现，当且仅当 $v\\le v_*$，其中\n$$\nv_*=\\begin{cases}\n\\displaystyle\\frac{2}{S^2},& \\text{对每个 }i\\text{ 有 }2a_i\\le S,\\\\[6pt]\n\\displaystyle\\frac{1}{a_k^2+(S-a_k)^2},& \\text{存在 }k\\text{ 使 }S\\le 2a_k.\n\\end{cases}\n$$\n当 $S=2a_k$ 时，两个公式一致。所求的临界白噪声比例是 $1-v_*$，且临界点可模拟。",
+          "title": "四结果偶符号量子比特 POVM 族的精确白噪声阈值",
+          "value": "这一阈值精确刻画了何时可以仅凭该四结果测量族的统计分布，排除双方都使用投影可模拟测量的所有双量子比特实现。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Sumit Rout",
+          "Pawel Horodecki",
+          "Some Sankar Bhattacharya"
+        ],
+        "locator": "§V, p. 9, paragraph beginning “While our covariance witness provides exact simulation thresholds,” restricted here to the family in §IV.C, p. 8, Eq. (35), and Appendix A.3, p. 13, Eq. (A30).",
+        "path": "README.md",
+        "prior_credit": "Rout, Horodecki and Bhattacharya obtain a guaranteed tolerance in Theorem IV.3 and Eqs. (35) and (A31), and settle the symmetric tetrahedral SIC case in Theorem IV.2. TrureTuring’s EvenSign.exact_threshold proves the exact correlation threshold for the full family in Eq. (A30).",
+        "revision": "3367ebe6426a6289f3c524403b70830833096bb0",
+        "sha256": "a66022e71631dc3057321adf6eb7efec6d97595392742e19e2ad170b2babaada"
+      },
+      "state": "preparing",
+      "target_digest": "51fd6feac85af0e5ad8477344cb08fca8f423cde552af766aa7700791820358c"
+    }
+  }
 }
