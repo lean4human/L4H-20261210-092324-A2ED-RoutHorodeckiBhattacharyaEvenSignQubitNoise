@@ -1,0 +1,121 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The normalized positive sphere is included. Coordinates equal to zero belong to the degenerate boundary outside this family.",
+      "clause": "length-domain",
+      "conclusion": "This clause fixes the family on which both conditional biconditionals are required to hold.",
+      "definitions": "For each of the three Pauli axes the source parameter q_i is the square of the positive length a_i. The POVM outcome weights are separately fixed at one quarter.",
+      "dependencies": "The target uses a real-valued function on Fin 3 and a finite sum of its squared values.",
+      "hypotheses": "The paper requires positive q_i summing to one. Lean asserts exactly the corresponding positivity and square-sum hypotheses on a.",
+      "nonvacuity": "The triple with each a_i equal to 1/sqrt(3) satisfies positivity and unit square sum.",
+      "quantifiers": "Every triple of real coordinates is quantified, and positivity is required separately at each of its three indices.",
+      "scope_and_credit": "Section IV.C and Appendix A.3 specify this domain and give the original family construction.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "All four labels occur for a positive triple, and the zero-sum signs give complete qubit effects with total identity.",
+      "clause": "even-sign-effects",
+      "conclusion": "The sign rows fix the coordinate pair products in the target joint law. The Pauli effects supply its physical interpretation.",
+      "definitions": "The sign rows in Lean are +++, +--, -+-, and --+ in the order of Eq. (A30), and the effects have weight one quarter.",
+      "dependencies": "RHBSigns stores the row order and RHBLaw uses it for both site labels. Source Eqs. (3), (12) and (A30) identify the physical effects and their law.",
+      "hypotheses": "The lengths are positive and normalized, so each listed Bloch row has unit norm. The same effect family generates the target at both sites.",
+      "nonvacuity": "Even at the symmetric point the four sign vectors are distinct and define the tetrahedral outcomes.",
+      "quantifiers": "The four output labels range over Fin 4 and each label fixes a component in every one of the three coordinates.",
+      "scope_and_credit": "The paper constructs the family in §IV.C and Appendix A.3 and identifies its symmetric specialization.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero visibility gives the uniform table, and at unit visibility the sum of the squared lengths makes the diagonal probabilities zero.",
+      "clause": "noisy-singlet-law",
+      "conclusion": "RHBLaw subtracts visibility times the sum of the three squared lengths times the two signs at each coordinate.",
+      "definitions": "Equation (12) uses both quarter weights and the singlet correlation with negative sign. The resulting table has denominator sixteen.",
+      "dependencies": "Equation (12), the effect weights and the signs in Eq. (A30) determine the frozen table. No choice of simulator enters RHBLaw.",
+      "hypotheses": "Source Eq. (11) defines visibility as one minus the white-noise fraction. The Lean outer quantifiers retain both visibility bounds.",
+      "nonvacuity": "The positivity, unit square sum and sign values ensure the table entries are nonnegative for every physical visibility.",
+      "quantifiers": "Visibility is universally quantified over the closed unit interval and the table is evaluated at every ordered pair of output labels.",
+      "scope_and_credit": "Rout, Horodecki and Bhattacharya supply the noisy singlet convention and target law in §II, page 4.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Pure states and mixed states are included, in particular the singlet and the maximally mixed two-qubit state.",
+      "clause": "simulator-state",
+      "conclusion": "The shared state appears in the Born trace for both local effects and is the only shared resource in the model.",
+      "definitions": "RHBDensity uses a matrix over Fin 2 × Fin 2 with positive semidefinite order and complex trace equal to one.",
+      "dependencies": "RHBPair and RHBDensity use Mathlib matrix order and trace. The tensor indexing has four joint basis labels.",
+      "hypotheses": "The simulator may select any such state. The noisy singlet and its visibility specify the target table.",
+      "nonvacuity": "The four-dimensional identity divided by four gives an allowed density state.",
+      "quantifiers": "Realizability existentially quantifies a single shared density state over the tensor product of two qubits.",
+      "scope_and_credit": "Section II, page 4, allows an arbitrary two-qubit state for each alternative realization.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero weights and zero projectors are permitted. Empty branch sets or empty PVM outcome sets cannot satisfy the required normalizations.",
+      "clause": "finite-local-pvm-readout",
+      "conclusion": "The effect at each label is the sum of branch weights times conditional readout probabilities times the corresponding projector.",
+      "definitions": "The projectors are Hermitian idempotents summing to identity in each branch. This forces orthogonality by positivity of the other projectors.",
+      "dependencies": "Definition II.1 gives the branch-specific readout. Lemma II.2 explains why finite mixtures cover the projective-simulable class.",
+      "hypotheses": "Each branch weight is nonnegative and the weights sum to one. For each branch and outcome, the four readout probabilities are nonnegative and sum to one.",
+      "nonvacuity": "A single identity projector with uniform stochastic readout yields a projective-simulable POVM with four equal effects.",
+      "quantifiers": "Each party has its own existential branch count, outcome count, mixing probabilities, projectors and conditional readout.",
+      "scope_and_credit": "The source credits the general projective-simulable class to its Ref. [2] and adopts it for alternative local devices.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Neither deterministic readout nor a pure shared state is required, and the equation includes events with probability zero.",
+      "clause": "independent-local-born-law",
+      "conclusion": "For every output pair the Born probability equals the specified entry of RHBLaw. Matching the whole table preserves both marginals and correlations.",
+      "definitions": "RHBJoint takes the real part of the Born trace by tensoring the local effects. For Hermitian inputs this trace is already real.",
+      "dependencies": "RHBRealizable uses two RHBProjectiveSimulable predicates and RHBJoint, with the Kronecker product encoding local effects as in Eq. (5).",
+      "hypotheses": "The separate local realizability witnesses act through a product of effects on one fixed density state, implementing private choices independent of the source.",
+      "nonvacuity": "The two locally uniform readouts produce the entire uniform law at visibility zero for any permitted density state.",
+      "quantifiers": "The density and the two local effect families are chosen existentially before the requirement on every ordered pair of labels.",
+      "scope_and_credit": "Page 4 of §II makes the two-qubit state the sole shared resource and requires the local random variables to be independent.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At the symmetric tetrahedral point, S is sqrt(3) and the cutoff is 2/3, giving a critical noise fraction of 1/3.",
+      "clause": "triangle-threshold",
+      "conclusion": "Any simulated table in this regime has visibility at most 2/S², and every physical visibility up to that bound admits a simulation.",
+      "definitions": "The sum of all three lengths is S, so Lean’s square of the sum supplies the denominator in 2/S².",
+      "dependencies": "This branch uses RHBLaw and RHBRealizable under the outer positivity, normalization and physical visibility hypotheses.",
+      "hypotheses": "The triangle inequalities are weak. At a saturated triangle inequality the first branch still gives its full biconditional.",
+      "nonvacuity": "Equal positive normalized lengths satisfy all triangle inequalities strictly, and the proposed cutoff is attained within the physical interval.",
+      "quantifiers": "For each admissible length triple and visibility, the first implication applies when the bound on twice each coordinate holds for all three coordinates.",
+      "scope_and_credit": "The paper gives the exact symmetric tetrahedral value. The family-wide first branch is the formula recorded for TrureTuring’s exact-threshold theorem.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At S = 2a_k the denominator is 2a_k², giving the same value as twice the reciprocal of S².",
+      "clause": "dominant-threshold",
+      "conclusion": "Any simulated table in this regime has visibility at most the reciprocal denominator, and simulation exists throughout the indicated interval.",
+      "definitions": "The denominator is the square of the selected coordinate plus the square of the sum of the two remaining coordinates.",
+      "dependencies": "This branch uses the same RHBLaw and RHBRealizable as the first branch. The sum minus a_k encodes the other two lengths.",
+      "hypotheses": "The branch guard is S ≤ 2a_k, equivalent to the selected coordinate being at least the sum of the others.",
+      "nonvacuity": "The normalized triple (4,1,2)/sqrt(21) has its first coordinate strictly larger than the other two combined.",
+      "quantifiers": "The second implication is quantified over every index k. With all lengths positive at most one coordinate can satisfy the guard.",
+      "scope_and_credit": "Section V leaves the general asymmetric question open. The dominant-regime closed form is recorded for TrureTuring’s exact-threshold theorem.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The common guard boundary has S = 2a_k. Both denominators there give v_* = 1/(2a_k²), and each inequality includes the threshold.",
+      "clause": "equivalence-boundary-and-noise",
+      "conclusion": "The two biconditionals require simulation at and below v_*, equivalent to at and above the critical white-noise fraction 1 − v_*.",
+      "definitions": "Visibility is v and the white-noise fraction is 1 − v. The two formulas give the same v_* at their shared boundary.",
+      "dependencies": "The conjunction in wishpool_target_prop encodes the two closed inequalities directly. Translation to the noise fraction uses source Eq. (11).",
+      "hypotheses": "Both guards and both visibility bounds are weak. Positive lengths make the guards exhaustive and ensure their defined denominators are positive.",
+      "nonvacuity": "Both regimes and their overlap contain normalized triples. At zero visibility a uniform simulation exists and the saturation point is included by the inequalities.",
+      "quantifiers": "For each admissible triple and visibility, the first conditional uses twice every coordinate at most the sum. The second conditional applies to every index whose doubled coordinate is at least the sum.",
+      "scope_and_credit": "The paper determines the meaning of critical noise in §IV.C. The registered result gives the exact threshold for the designated four-outcome family.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "8179ca6d612c3177f669d227a7d49a21364d4e0b2f3320fc813c43ad860c9573",
+  "repository": "lean4human/L4H-20261210-092324-A2ED-RoutHorodeckiBhattacharyaEvenSignQubitNoise",
+  "reviewer_operation": "site-review-BepfrH8enVgvNQHhDj7XcPPGnM5_jTlosFuAWMYLDiU",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The fixed README statement and assumptions include the three positive normalized lengths, the four Bloch signs and effects, the physical noisy-singlet law, arbitrary two-qubit simulators with two independent local finite PVM mixtures and stochastic readouts, and a biconditional including attainment under both regime guards. The nine clauses account for these obligations, the common boundary and the conversion to the white-noise fraction. Section II, Definition II.1 and equations (5), (11)–(12) determine the simulation model and law. Section IV.C and Appendix A.3 identify the family. Section V asks the wider asymmetric question and the exact formulas are credited to the subsequent TrureTuring result. The frozen Lean proposition internalizes the target probability law directly and places both implications of realizability under the same physical hypotheses.",
+  "source_digest": "a66022e71631dc3057321adf6eb7efec6d97595392742e19e2ad170b2babaada",
+  "target_id": "proposition"
+}
